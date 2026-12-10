@@ -1,6 +1,6 @@
 ---
 name: catch-up
-description: Trigger this if the user says 'catch up' or 'catch me up'.
+description: "Resume or clear out an old thread's own branch or PR: check it is still needed, then close it, or rebase and force-push with lease. Use when the user says 'catch up' or 'catch me up' in a thread that has its own branch or PR. Not for catching up on this chat (ketchup), on work across chats (recall), or on an outside topic such as docs or news."
 ---
 
 # Catch Up
@@ -12,6 +12,14 @@ A "catch up" request authorizes closing this thread's own PRs/issues, posting
 the teammate handoff comment, rebasing with `--force-with-lease`, cleaning up
 task-started resources, and settling on Drop. Never merge or close a teammate's
 PR. Use `leaving-pr-comments` for every GitHub comment.
+
+## 0. Confirm this thread has its own work
+
+Find this thread's own branch or PR: one it created or was started on, from the
+thread's history or the PRs T3 Code links to it. If there is none, stop before
+any git or GitHub action. For what changed in this chat, follow `ketchup`; for
+work across chats, follow `recall`; for an outside topic, just answer. Never
+close, rebase, or push a branch or PR this thread did not create.
 
 ## 1. Check if the work is still needed
 
