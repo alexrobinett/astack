@@ -1,6 +1,6 @@
 # Other runtimes
 
-The role lines are the same everywhere. What differs is the sheet path, how the runtime loads it, and how you list models. Detect models with the runtime's own tool and never write a slug you have not seen listed. A runtime whose subagent call has no model parameter still gets the sheet, as the record of the user's choice, and applies it where it can. The `session hook` line applies to the Claude Code, Codex, GitHub Copilot, Muse, MiniMax Code, Antigravity, OMP, and OpenCode 2 plugins and to the pstack Pi extension.
+The role lines are the same everywhere. What differs is the sheet path, how the runtime loads it, and how you list models. Detect models with the runtime's own tool and never write a slug you have not seen listed. A runtime whose subagent call has no model parameter still gets the sheet, as the record of the user's choice, and applies it where it can. The `session hook` line applies to the Claude Code, Codex, GitHub Copilot, Muse, MiniMax Code, Antigravity, OMP, OpenCode 2, and Vibe plugins and to the pstack Pi extension.
 
 `<codex-home>` is `$CODEX_HOME` when that variable is set and `~/.codex` otherwise.
 
@@ -8,7 +8,7 @@ The role lines are the same everywhere. What differs is the sheet path, how the 
 | --- | --- | --- | --- | --- |
 | Claude Code | `<config>/astack-models.md`, or `.claude/astack-models.md` at the repository root, which replaces it in that project | `@<config>/astack-models.md` in `<config>/CLAUDE.md`, or `@.claude/astack-models.md` in the repository root's `CLAUDE.md` | the `Agent` tool's model parameter | verified live |
 | Codex | `<codex-home>/astack-models.md` | model rows: paste into `<codex-home>/AGENTS.md`; hook setting: read by the plugin | your configured Codex models, see [codex-tools.md](../../bunny-mode/references/codex-tools.md#model-names) | hook contract tested; discovery verified |
-| Antigravity (`agy`) | `~/.gemini/config/astack-models.md` | model rows: read by the agent before a role-model skill, or paste into `~/.gemini/config/AGENTS.md`; hook setting: read by the plugin's `SessionStart` hook | `invoke_subagent`'s `Model` enum (`inherit`, `flash_lite`, `flash`, `pro`), see [agy-tools.md](../../bunny-mode/references/agy-tools.md#model-names) | tested with `agy` 1.5.0 on macOS: plugin install, hook on/off, full skill read and a live subagent reply; Windows untested |
+| Antigravity (`agy`) | `~/.gemini/config/astack-models.md` | the plugin's `SessionStart` hook reads it outside Antigravity's protection boundary and injects valid role lines at session start, and reads `session hook: off`, which drops the mandate but keeps the role lines; skills-only installs can paste role lines into `AGENTS.md` or `GEMINI.md` | `invoke_subagent`'s `Model` tier enum (`inherit`, `flash_lite`, `flash`, `pro`; defaults to `inherit` for the parent session's active model), see [agy-tools.md](../../bunny-mode/references/agy-tools.md#model-names) | tested with `agy` 1.5.0 on macOS: plugin install, hook on, hook off before it kept role lines, full skill read and a live subagent reply; Windows untested |
 | Gemini CLI | `~/.gemini/astack-models.md` | `@~/.gemini/astack-models.md` in `~/.gemini/GEMINI.md` | the `model` slash command in the session | from published docs, no live session |
 | Prime Agent | no documented sheet path; Prime's configuration chooses models | | | no live session |
 
@@ -23,5 +23,6 @@ Every runtime uses its row above in place of the Claude Code paths and step 7's 
 
 ## Antigravity
 
-- **Steps 3 and 5 (effort, validate).** `invoke_subagent` takes a `Model` and no effort parameter. Skip the effort questions in step 3 and effort validation in step 5, and omit the `default effort` line and `@<level>` suffixes.
+- **Steps 2, 6, and 7 (protected path).** `~/.gemini/config/astack-models.md` sits behind Antigravity's system protection boundary, so agent file tools may be blocked from reading or writing it directly. When reading is blocked, start from `inherit` (or any role lines injected by `SessionStart`). When writing is blocked, print the exact sheet path and full file contents for the user to save; the plugin's `SessionStart` hook injects valid role lines on the next session, so no include line in `AGENTS.md` is needed when the plugin hook is active (skills-only installs can paste the role lines into `AGENTS.md` or `GEMINI.md`).
+- **Steps 3 and 5 (effort, validate).** `invoke_subagent` takes a `Model` tier enum (`inherit`, `flash_lite`, `flash`, `pro`) and no effort parameter. Skip the effort questions in step 3 and effort validation in step 5, and omit the `default effort` line and `@<level>` suffixes. Default roles to `inherit` (or `inherit-parent` / `auto`) unless the user explicitly wants a fixed tier (`pro`, `flash`, `flash_lite`).
 

@@ -21,6 +21,7 @@ not.
 | `takeover` | "take over" | Finishes someone else's PR, branch, or agent thread, and keeps their credit. |
 | `babysit-pr` | "babysit" | Watches a PR through CI and review bots, and fixes the real findings. |
 | `modernize` | "modernize" | Rebases an old PR and decides if it should still exist. |
+| `catch-up` | "catch up" | Gets you back into an old thread: drops and cleans up obsolete work, or modernizes it and summarizes where it stands. |
 | `leaving-pr-comments` | (automatic) | Formats comments that an agent posts on your behalf. |
 
 Some skills call others. Install the ones they need too:
@@ -28,7 +29,7 @@ Some skills call others. Install the ones they need too:
 - `full-send` uses `sol-loop`, `file-pr`, and `babysit-pr`.
 - `full-stop` uses `full-send`.
 - `takeover` uses `modernize`, `file-pr`, `babysit-pr`, and `leaving-pr-comments`.
-- `file-pr`, `babysit-pr`, and `modernize` use `leaving-pr-comments`.
+- `file-pr`, `babysit-pr`, `modernize`, and `catch-up` use `leaving-pr-comments`.
 
 ## pstack routing
 
@@ -40,7 +41,7 @@ more), then pulls in the skills and principles that playbook needs. A
 that touches more than one file, makes a design choice, or chases an unknown
 bug.
 
-This fork carries 67 pstack skills unchanged except for these adaptations:
+This fork carries 68 pstack skills unchanged except for these adaptations:
 
 - **T3 Code mapping.** [`t3-tools.md`](scripts/t3-tools.md) tells pstack how
   to use T3 Code: `delegate_task` for background, worktree, and
@@ -50,6 +51,9 @@ This fork carries 67 pstack skills unchanged except for these adaptations:
   [`tstack-skills.md`](scripts/tstack-skills.md) tells the router, on every
   harness, whether a tstack skill or a playbook owns the work. "Full send",
   "council", "sol loop", "take over", and "modernize" run the tstack skills.
+  "Catch up" in an old thread with its own branch or PR runs `catch-up`;
+  otherwise a catch-up request is read-only: `ketchup` for this chat,
+  `recall` across chats.
   A PR opened at the end of a bunny-mode run follows the Opening a PR
   playbook, and `file-pr` owns it everywhere else. pstack's standalone
   `babysit` skill is replaced by `babysit-pr`.

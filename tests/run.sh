@@ -34,6 +34,19 @@ printf 'session hook: off\n' > "$tmp/proj/.claude/astack-models.md"
 is 'hook: project sheet replaces the user sheet' "$(CLAUDE_PROJECT_DIR="$tmp/proj" routes)" off
 is 'hook: Antigravity prints JSON when off' "$(ASTACK_SESSION_HOOK=off sh "$repo/hooks/session-start.sh" agy)" '{}'
 rm "$sheet"
+agy_sheet="$HOME/.gemini/config/astack-models.md"
+mkdir -p "$(dirname "$agy_sheet")"
+agy_says() { # <text> prints yes when the Antigravity hook's message contains it
+  if sh "$repo/hooks/session-start.sh" agy | grep -qF -- "$1"; then echo yes; else echo no; fi
+}
+printf 'bug-fix: pro\nhillclimb: gpt-9\n' > "$agy_sheet"
+is 'hook: Antigravity routes with a sheet' "$(agy_says 'bunny-mode routing')" yes
+is 'hook: Antigravity passes a checked role line' "$(agy_says 'bug-fix: pro')" yes
+is 'hook: Antigravity names an ignored role' "$(agy_says '\nhillclimb')" yes
+printf 'session hook: off\n' >> "$agy_sheet"
+is 'hook: Antigravity off drops the mandate' "$(agy_says 'bunny-mode routing')" no
+is 'hook: Antigravity off keeps role lines' "$(agy_says 'bug-fix: pro')" yes
+rm -r "$HOME/.gemini"
 
 # install.sh runs from a copy, so the copy can move.
 mkdir "$tmp/a"
