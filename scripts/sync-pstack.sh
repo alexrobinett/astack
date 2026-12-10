@@ -131,6 +131,16 @@ perl -0pi -e '
   s/- "take over this branch" runs Session pickup\./- "pick up where I left off on this branch" runs Session pickup. "Take over" someone else\x27s PR, branch, or thread runs tstack\x27s [`takeover`](..\/takeover\/SKILL.md) skill instead./ or die "poteto-help: Session pickup anchor missing\n";
 ' "$root/skills/poteto-help/SKILL.md"
 
+# Skills are chosen by description before any routing table is read, so the
+# read-only skills claim "catch me up" here and tstack's catch-up claims only
+# an old thread's own branch or PR (see scripts/tstack-skills.md).
+perl -0pi -e '
+  s/(description: "Catch the user up on what changed in this chat since their last message,.*?)Use for \/ketchup\."/$1Use for \/ketchup, and for "catch me up" or "catch up" about this chat when it has no branch or PR of its own."/s or die "ketchup: description anchor missing\n";
+' "$root/skills/ketchup/SKILL.md"
+perl -0pi -e '
+  s/Use for \x27recall my work on X\x27, \x27catch me up\x27, /Use for \x27recall my work on X\x27, \x27catch me up on my work across chats\x27, / or die "recall: description anchor missing\n";
+' "$root/skills/recall/SKILL.md"
+
 # Routing context for the SessionStart hook and AGENTS.md.
 perl -pe 's/`pstack:([a-z-]+)`/`$1`/g; s/You have pstack\./You have astack: the tstack and pstack skills, with bunny-mode routing./; s/the right pstack skill/the right skill/' \
   "$plugin/hooks/session-start-context.md" > "$root/hooks/routing.md"
