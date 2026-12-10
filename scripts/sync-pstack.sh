@@ -68,7 +68,7 @@ git -C "$src" rev-parse HEAD > "$root/skills/.pstack-commit" 2>/dev/null || true
 
 # Keep the Claude Code, Codex, and Antigravity mappings. Drop the rest.
 refs="$root/skills/poteto-mode/references"
-for f in pi-tools copilot-tools muse-tools minimax-tools omp-tools kimi-tools grok dsh-tools opencode-tools; do
+for f in pi-tools copilot-tools muse-tools minimax-tools omp-tools kimi-tools grok dsh-tools opencode-tools vibe-tools freehand-tools; do
   rm -f "$refs/$f.md"
 done
 cp "$root/scripts/t3-tools.md" "$root/scripts/tstack-skills.md" "$refs/"
@@ -77,7 +77,7 @@ cp "$root/scripts/t3-tools.md" "$root/scripts/tstack-skills.md" "$refs/"
 setup_src="$root/skills/setup-pstack"
 rm -f "$setup_src/copilot.md"
 perl -0pi -e '
-  my $gone = qr/Pi|GitHub Copilot|Muse|MiniMax Code|Kimi Code CLI|OMP|Grok Build|OpenCode 2|DeepSeek Harness/;
+  my $gone = qr/Pi|GitHub Copilot|Muse|MiniMax Code|Kimi Code CLI|OMP|Grok Build|OpenCode 2|DeepSeek Harness|Vibe|Freehand/;
   s/^\| (?:$gone)[^|\n]*\|[^\n]*\n//mg;
   s/^## (?:$gone)\n.*?(?=^## |\z)//msg;
 ' "$setup_src/references/runtimes.md"
@@ -90,10 +90,11 @@ find "$root/skills" "$root/agents" -name '*.md' | while IFS= read -r f; do
   grep -q 'pstack\|poteto\|platform mapping\|babysit\|plugin' "$f" || continue
   perl -0pi -e '
     # Per-skill preambles: drop other harnesses, add T3 Code after Codex.
-    s/^On (?:GitHub Copilot|Muse|Pi|MiniMax Code|OMP|Kimi Code CLI|Grok Build|DeepSeek Harness|OpenCode 2), read the \[platform mapping\][^\n]*\n\n//mg;
+    s/^On (?:GitHub Copilot|Muse|Pi|MiniMax Code|OMP|Kimi Code CLI|Grok Build|DeepSeek Harness|OpenCode 2|Vibe|Freehand), read the \[platform mapping\][^\n]*\n\n//mg;
     s/^(On Codex, read the \[platform mapping\]\(([^)]*)codex-tools\.md\)[^\n]*\n)/$1\nIn T3 Code, also read the [T3 Code mapping]($2t3-tools.md) before following this skill.\n/mg;
     # poteto-mode Platform Adaptation: Claude Code, Codex, Antigravity, T3 Code.
     s/ On Pi, read \[`references\/pi-tools\.md`\].*? On OpenCode 2, read \[`references\/opencode-tools\.md`\]\(references\/opencode-tools\.md\) instead\./ On Antigravity, read [`references\/agy-tools.md`](references\/agy-tools.md) instead. In T3 Code, on any provider, also read [`references\/t3-tools.md`](references\/t3-tools.md); it overrides the Claude Code, Codex, and Antigravity defaults where they differ./s;
+    s/ On (?:Vibe|Freehand), read \[`references\/(?:vibe|freehand)-tools\.md`\]\([^)]*\) instead\.//g;
     # Plugin agent types install as user agents, without the plugin prefix.
     s/pstack:(poteto-agent|comment-sicko|thermo-nuclear-review-subagent|thermo-nuclear-code-quality-review-subagent)/$1/g;
     s/(`[a-z-]+`) or \1/$1/g;
@@ -113,7 +114,7 @@ find "$root/skills" "$root/agents" -name '*.md' | while IFS= read -r f; do
     s/Never edit a skill under `plugins\/cache\/`\. Before approval, show its destination, .*?After approval, copy the skill folder there and edit the copy\./Never edit a skill under `plugins\/cache\/`. A skill that `readlink` shows is a link into the astack checkout is edited in that checkout, and the user commits it there. For any other skill, before approval, show its destination, `.claude\/skills\/<skill>\/` or `\${CLAUDE_CONFIG_DIR:-\$HOME\/.claude}\/skills\/<skill>\/`. After approval, copy the skill folder there and edit the copy./s;
     s/For a pstack skill, never edit the installed plugin under .*? and does not merge them\. \|/In this install, `\${CODEX_HOME:-~\/.codex}\/skills\/<skill>` is a link into the astack checkout, so edit a tstack skill in that checkout and let the user commit it. For any other skill, before approval show the destination, the repository\x27s `.agents\/skills\/<skill>\/` for a project copy, and after approval copy the skill folder there. |/s;
     # Links to the dropped harness mappings keep their text, lose the link.
-    s/\[([^\]]*)\]\([^)]*\/(?:pi-tools|copilot-tools|muse-tools|minimax-tools|omp-tools|kimi-tools|grok|dsh-tools|opencode-tools)\.md(?:#[^)]*)?\)/$1/g;
+    s/\[([^\]]*)\]\([^)]*\/(?:pi-tools|copilot-tools|muse-tools|minimax-tools|omp-tools|kimi-tools|grok|dsh-tools|opencode-tools|vibe-tools|freehand-tools)\.md(?:#[^)]*)?\)/$1/g;
   ' "$f"
 done
 
@@ -135,8 +136,12 @@ perl -pe 's/`pstack:([a-z-]+)`/`$1`/g; s/You have pstack\./You have astack: the 
   "$plugin/hooks/session-start-context.md" > "$root/hooks/routing.md"
 perl -pe 's/`pstack:([a-z-]+)`/`$1`/g; s/You have pstack\./You have astack: the tstack and pstack skills, with bunny-mode routing./; s/the right pstack skill/the right skill/' \
   "$plugin/hooks/session-start-agy.md" > "$root/hooks/routing-agy.md"
-# Antigravity's hook prints JSON; upstream's POSIX awk helpers build it.
-cp "$plugin/hooks/json.awk" "$plugin/hooks/agy-context.awk" "$root/hooks/"
+# Antigravity's hook prints JSON; upstream's POSIX awk helpers build it from
+# the mandate (routing-agy.md here) and the checked lines of the model sheet.
+cp "$plugin/hooks/json.awk" "$plugin/hooks/session-start-agy-sheet.md" "$plugin/hooks/session-start-agy-ignored.md" "$root/hooks/"
+perl -pe 's/hook_text\("session-start-agy\.md"\)/hook_text("routing-agy.md")/' \
+  "$plugin/hooks/agy-context.awk" > "$root/hooks/agy-context.awk"
+grep -q 'hook_text("routing-agy.md")' "$root/hooks/agy-context.awk" || { echo "agy-context.awk: mandate file anchor missing" >&2; exit 1; }
 
 # Rename the poteto-* entry points to bunny-*. Credit to poteto (Lauren Tan)
 # stays in the router's description and in NOTICE.md.
@@ -159,7 +164,7 @@ perl -pi -e 's/^poteto-agent\.md$/bunny-agent.md/' "$agents_manifest"
 # astack name, and the setup skill also configures tstack's own roles.
 mv "$root/skills/setup-pstack" "$root/skills/setup-astack"
 grep -rlIE --exclude-dir=node_modules 'setup-pstack|pstack-models|PSTACK_SESSION_HOOK|Setup pstack|pstack model configuration|models pstack uses|configure pstack models' \
-  "$root/skills" "$root/agents" "$root/hooks/routing.md" "$root/hooks/routing-agy.md" | while IFS= read -r f; do
+  "$root/skills" "$root/agents" "$root/hooks/routing.md" "$root/hooks/routing-agy.md" "$root/hooks/agy-context.awk" | while IFS= read -r f; do
   perl -pi -e '
     s/setup-pstack/setup-astack/g;
     s/pstack-models/astack-models/g;

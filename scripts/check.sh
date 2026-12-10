@@ -21,7 +21,7 @@ leftover 'a plugin-prefixed name' 'pstack:[a-z]'
 leftover 'a plugin path' '<plugin>/|under the installed plugin'
 leftover 'a poteto-* entry point' 'poteto-(mode|help|agent)'
 leftover 'a pstack setup name' 'setup-pstack|pstack-models|PSTACK_SESSION_HOOK'
-leftover 'a mapping for a dropped harness' '(pi|copilot|muse|minimax|omp|kimi|dsh|opencode)-tools\.md|copilot\.md'
+leftover 'a mapping for a dropped harness' '(pi|copilot|muse|minimax|omp|kimi|dsh|opencode|vibe|freehand)-tools\.md|copilot\.md'
 leftover 'the standalone babysit skill' '\.\./babysit/'
 
 for list in skills/.pstack-skills agents/.pstack-agents; do

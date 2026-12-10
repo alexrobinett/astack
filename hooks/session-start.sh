@@ -19,17 +19,26 @@ else
   fi
 fi
 
+# read-sheet.sh strips a BOM and CRLF endings and decodes UTF-16. A sheet that
+# cannot be decoded counts as missing.
+scripts="$here/../skills/setup-astack/scripts"
+found=0
+normalized=
+if [ -f "$sheet" ] && [ -r "$sheet" ] && normalized=$(sh "$scripts/read-sheet.sh" "$sheet" 2>/dev/null); then
+  found=1
+fi
+
 off=0
 [ "${ASTACK_SESSION_HOOK:-}" != off ] || off=1
-# read-sheet.sh strips a BOM and CRLF endings and decodes UTF-16.
-reader="$here/../skills/setup-astack/scripts/read-sheet.sh"
-if [ -f "$sheet" ] && sh "$reader" "$sheet" 2>/dev/null |
+if printf '%s\n' "$normalized" |
   grep -qiE '^[[:space:]]*session hook:[[:space:]]*off[[:space:]]*$'; then off=1; fi
 
 if [ "$runtime" = agy ]; then
-  # Antigravity expects JSON on stdout, even when routing is off.
-  if [ "$off" = 1 ]; then printf '{}\n'; exit 0; fi
-  LC_ALL=C awk -f "$here/json.awk" -f "$here/agy-context.awk" "$here/routing-agy.md"
+  # Antigravity expects one JSON object on stdout. Its agent cannot read the
+  # sheet, so the hook passes on the sheet's checked role lines, even when
+  # routing is off; off only drops the mandate.
+  printf '%s\n' "$normalized" | PSTACK_HOOKS="$here" LC_ALL=C awk -v found="$found" -v off="$off" \
+    -f "$here/json.awk" -f "$scripts/sheet.awk" -f "$here/agy-context.awk"
   exit 0
 fi
 [ "$off" = 1 ] || cat "$here/routing.md"
