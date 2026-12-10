@@ -125,7 +125,7 @@ perl -0pi -e 's/With no path, before any other work, search .*? If no such file 
 # The router and its help page learn which tstack skill or playbook owns
 # overlapping work, on every harness.
 perl -0pi -e '
-  s/(it overrides the Claude Code, Codex, and Antigravity defaults where they differ\.)/$1 This install also carries tstack\x27s skills (`full-send`, `full-stop`, `council`, `sol-loop`, `file-pr`, `takeover`, `modernize`, `babysit-pr`). Before a request that names one of them, or before opening a PR, read [`references\/tstack-skills.md`](references\/tstack-skills.md), which says whether the skill or a playbook owns the work./ or die "poteto-mode: Platform Adaptation anchor missing\n";
+  s/(it overrides the Claude Code, Codex, and Antigravity defaults where they differ\.)/$1 This install also carries tstack\x27s skills (`full-send`, `full-stop`, `council`, `sol-loop`, `file-pr`, `takeover`, `modernize`, `catch-up`, `babysit-pr`). Before a request that names one of them, or before opening a PR, read [`references\/tstack-skills.md`](references\/tstack-skills.md), which says whether the skill or a playbook owns the work./ or die "poteto-mode: Platform Adaptation anchor missing\n";
 ' "$root/skills/poteto-mode/SKILL.md"
 perl -0pi -e '
   s/- "take over this branch" runs Session pickup\./- "pick up where I left off on this branch" runs Session pickup. "Take over" someone else\x27s PR, branch, or thread runs tstack\x27s [`takeover`](..\/takeover\/SKILL.md) skill instead./ or die "poteto-help: Session pickup anchor missing\n";

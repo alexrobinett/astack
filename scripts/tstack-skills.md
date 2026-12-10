@@ -2,7 +2,7 @@
 
 astack installs tstack's skills beside pstack's: **full-send**, **full-stop**,
 **council**, **sol-loop**, **file-pr**, **takeover**, **modernize**,
-**babysit-pr**, and **leaving-pr-comments**. Some of them cover the same work
+**catch-up**, **babysit-pr**, and **leaving-pr-comments**. Some of them cover the same work
 as a bunny-mode playbook. This file says which one owns the work. It applies
 on every harness.
 
@@ -15,6 +15,9 @@ on every harness.
 | A PR opened at the end of a bunny-mode playbook | The Opening a PR playbook owns the PR, its title, and its body. **file-pr** does not run, even when its description matches. |
 | "take over" someone else's PR, branch, or agent thread | **takeover**. |
 | Resume your own earlier chat or branch | The Session pickup playbook. |
+| "catch up" or "catch me up" in an old thread that has its own branch or PR | **catch-up**. It may close that thread's PRs, rebase, and force-push with lease, so it runs only on the thread's own work. |
+| "catch me up" in a thread with no branch or PR of its own, "what happened while I was away", or `/ketchup` | **ketchup**. Read-only. |
+| "recall my work on X", "where did I leave off", or catching up across several chats | **recall**. Read-only. |
 | "modernize", or rebase an old PR | **modernize**. |
 | "babysit", or PR status | The Babysit playbook. Its waiting follows the Waiting section of **babysit-pr**. pstack's standalone `babysit` skill is not installed. |
 

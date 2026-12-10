@@ -51,6 +51,9 @@ This fork carries 68 pstack skills unchanged except for these adaptations:
   [`tstack-skills.md`](scripts/tstack-skills.md) tells the router, on every
   harness, whether a tstack skill or a playbook owns the work. "Full send",
   "council", "sol loop", "take over", and "modernize" run the tstack skills.
+  "Catch up" in an old thread with its own branch or PR runs `catch-up`;
+  otherwise a catch-up request is read-only: `ketchup` for this chat,
+  `recall` across chats.
   A PR opened at the end of a bunny-mode run follows the Opening a PR
   playbook, and `file-pr` owns it everywhere else. pstack's standalone
   `babysit` skill is replaced by `babysit-pr`.
