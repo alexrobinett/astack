@@ -41,7 +41,7 @@ more), then pulls in the skills and principles that playbook needs. A
 that touches more than one file, makes a design choice, or chases an unknown
 bug.
 
-This fork carries 67 pstack skills unchanged except for these adaptations:
+This fork carries 68 pstack skills unchanged except for these adaptations:
 
 - **T3 Code mapping.** [`t3-tools.md`](scripts/t3-tools.md) tells pstack how
   to use T3 Code: `delegate_task` for background, worktree, and
