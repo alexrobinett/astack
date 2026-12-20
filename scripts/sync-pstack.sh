@@ -66,9 +66,10 @@ cp "$src/LICENSE" "$root/LICENSE-pstack"
 cp "$src/LICENSE-cursor-team-kit" "$src/LICENSE-thermos" "$root/"
 git -C "$src" rev-parse HEAD > "$root/skills/.pstack-commit" 2>/dev/null || true
 
-# Keep the Claude Code, Codex, and Antigravity mappings. Drop the rest.
+# Keep the Claude Code, Codex, and Antigravity mappings. Drop the rest, and
+# orca-seats (Orca panel seats, which only the plugin's own hook points at).
 refs="$root/skills/poteto-mode/references"
-for f in pi-tools copilot-tools muse-tools minimax-tools omp-tools kimi-tools grok dsh-tools opencode-tools vibe-tools freehand-tools; do
+for f in pi-tools copilot-tools muse-tools minimax-tools omp-tools kimi-tools grok dsh-tools opencode-tools vibe-tools freehand-tools orca-seats; do
   rm -f "$refs/$f.md"
 done
 cp "$root/scripts/t3-tools.md" "$root/scripts/tstack-skills.md" "$refs/"
