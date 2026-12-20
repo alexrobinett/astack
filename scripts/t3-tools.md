@@ -88,9 +88,9 @@ them.
   `link_pull_requests` for a stack. Link every layer.
 - **Babysit playbook.** Keep its mode, order, and rules. For waiting, use
   `watch_pull_request` instead of the `watch-pr` script under `/loop`. Follow
-  the Waiting section of the **babysit-pr** skill: one watcher per PR, only
-  the thread that owns the PR watches it, and `unwatch_pull_request` before
-  you hand back. The standalone pstack `babysit` skill is not installed;
+  the Waiting section of the **babysit-pr** skill: one watcher per PR, and
+  `unwatch_pull_request` before you hand back. Only the thread that owns the
+  PR watches it; a delegated child never does. The standalone pstack `babysit` skill is not installed;
   **babysit-pr** replaces it.
 - **Shipping playbook.** In step 5, wait with `watch_pull_request` on the
   ceiling PR instead of `watch-pr --queued-stack` under `/loop`. Merge safety
